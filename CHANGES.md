@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.3.2
+
+- Fix Click'n'Load on filecrypt.cc until they fix their CSP
+- Remove leftover padding characters from decrypted links
+- Require Firefox 128 or newer (due to scripting API)
+
 ## v2.3.1
 
 - Reverted the closing-tab fix from v2.3.0 since it can cause the tab not to be opened at all

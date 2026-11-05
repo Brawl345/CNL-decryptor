@@ -5,6 +5,7 @@ import { getOptions } from './storage';
 const keyFunctionRegex = /return ["']([\dA-Fa-f]+)["']/;
 const OPTION_KEY = 'enabled';
 const RULESET_ID = 'net_rules';
+const FLAG_SCRIPT_ID = 'jdownloader-flag';
 
 const i18n = {
   enabled: chrome.i18n.getMessage('browserAction_enabled'),
@@ -55,7 +56,7 @@ export const addCryptedListener = async ({
   }
   links = links
     .replace(/.*http/, 'http')
-    .replaceAll(/\s+/g, '\n')
+    .replaceAll(/[\s\p{Cc}]+/gu, '\n')
     .trim();
 
   let popup_parameters = `?links=${encodeURIComponent(links)}`;
@@ -84,12 +85,29 @@ export const switchState = async () => {
   await chrome.storage.local.set({ enabled: !enabled });
 };
 
-export const setInitialSettings = ({ reason }: chrome.runtime.InstalledDetails) => {
-  if (reason !== chrome.runtime.OnInstalledReason.INSTALL) {
-    return;
+export const setInitialSettings = async ({ reason }: chrome.runtime.InstalledDetails) => {
+  if (reason === chrome.runtime.OnInstalledReason.INSTALL) {
+    await chrome.storage.local.set({ [OPTION_KEY]: true });
   }
-  chrome.storage.local.set({ [OPTION_KEY]: true });
-  setupAction();
+  await setupAction();
+};
+
+const updateFlagScript = async (enabled: boolean) => {
+  const registered = await chrome.scripting.getRegisteredContentScripts({ ids: [FLAG_SCRIPT_ID] });
+  if (registered.length > 0) {
+    await chrome.scripting.unregisterContentScripts({ ids: [FLAG_SCRIPT_ID] });
+  }
+  if (enabled) {
+    await chrome.scripting.registerContentScripts([
+      {
+        id: FLAG_SCRIPT_ID,
+        js: ['content/jdownloader-flag.js'],
+        matches: ['*://filecrypt.cc/helper.html*'],
+        runAt: 'document_start',
+        world: 'MAIN',
+      },
+    ]);
+  }
 };
 
 export const setupAction = async () => {
@@ -121,6 +139,8 @@ export const setupAction = async () => {
       disableRulesetIds: [RULESET_ID],
     });
   }
+
+  await updateFlagScript(enabled);
 
   await chrome.action.setTitle({
     title: title,

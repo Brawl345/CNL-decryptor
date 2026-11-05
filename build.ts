@@ -26,7 +26,7 @@ const ctx = await context({
   format: 'esm',
   splitting: true,
   sourcemap: isProduction ? false : 'inline',
-  target: ['chrome120', 'firefox120'],
+  target: ['chrome120', 'firefox128'],
   logLevel: 'info',
   legalComments: 'none',
   outdir: path.resolve(__dirname, 'public', 'build'),

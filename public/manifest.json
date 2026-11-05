@@ -4,7 +4,7 @@
   "name": "__MSG_extensionName__",
   "description": "__MSG_extensionDescription__",
   "author": "Andreas Bielawski",
-  "version": "2.3.1",
+  "version": "2.3.2",
   "icons": {
     "16": "icons/16.png",
     "48": "icons/48.png",
@@ -28,7 +28,7 @@
     },
     "default_title": "__MSG_extensionName__"
   },
-  "permissions": ["declarativeNetRequest", "storage", "webRequest"],
+  "permissions": ["declarativeNetRequest", "scripting", "storage", "webRequest"],
   "host_permissions": ["http://*/*", "https://*/*"],
   "declarative_net_request": {
     "rule_resources": [
@@ -48,7 +48,7 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "cnl-decrypt@brawl345.github.com",
-      "strict_min_version": "120.0"
+      "strict_min_version": "128.0"
     },
     "gecko_android": {
       "strict_min_version": "128.0"
