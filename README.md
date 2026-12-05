@@ -23,4 +23,4 @@ The add-on can be temporarily disabled via an action button in the toolbar.
 
 - [Click'n'Load 2 documentation](https://jdownloader.org/knowledge/wiki/glossary/cnl2) with test links
 
-![Screenshot](screenshot.png?raw=true "Screenshot")
+![Screenshot](screenshot.png?raw=true 'Screenshot')

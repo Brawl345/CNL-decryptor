@@ -1,90 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>__options_title__</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>__options_title__</title>
 
-  <style>
+    <style>
       body {
-          font-family: Arial, sans-serif;
-          margin: 0 auto;
-          padding: 20px;
+        font-family: Arial, sans-serif;
+        margin: 0 auto;
+        padding: 20px;
       }
 
       form {
-          display: grid;
-          gap: 15px;
-          margin-bottom: 15px;
+        display: grid;
+        gap: 15px;
+        margin-bottom: 15px;
       }
 
       label {
-          font-weight: bold;
+        font-weight: bold;
       }
 
-      input[type="text"], input[type="password"], input[type="url"], input[type="number"] {
-          width: 100%;
-          padding: 5px;
-          border: 1px solid #ccc;
-          border-radius: 4px;
+      input[type='text'],
+      input[type='password'],
+      input[type='url'],
+      input[type='number'] {
+        width: 100%;
+        padding: 5px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
       }
 
       label + input {
-          margin-top: 5px;
+        margin-top: 5px;
       }
 
       button {
-          padding: 10px;
-          background-color: #f0f0f0;
-          border: 1px solid #ccc;
-          border-radius: 4px;
-          cursor: pointer;
+        padding: 10px;
+        background-color: #f0f0f0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        cursor: pointer;
       }
 
       #save {
-          justify-self: end;
+        justify-self: end;
       }
 
       #message {
-          display: none;
+        display: none;
       }
 
       .success {
-          color: green;
+        color: green;
       }
 
       .error {
-          color: red;
+        color: red;
       }
 
       .hidden {
-          display: none;
+        display: none;
       }
 
       #no-options-available {
-          font-style: italic;
+        font-style: italic;
       }
-  </style>
+    </style>
+  </head>
+  <body>
+    <h1 id="title">__extensionName__</h1>
+    <form class="hidden" id="options-form">
+      <div>
+        <label for="openMode">__options_openMode_label__</label>
+        <select id="openMode" name="openMode" required>
+          <option value="tab">__options_openMode_value_tab__</option>
+          <option value="popup">__options_openMode_value_popup__</option>
+        </select>
+      </div>
 
-</head>
-<body>
-<h1 id="title">__extensionName__</h1>
-<form class="hidden" id="options-form">
-  <div>
-    <label for="openMode">__options_openMode_label__</label>
-    <select id="openMode" name="openMode" required>
-      <option value="tab">__options_openMode_value_tab__</option>
-      <option value="popup">__options_openMode_value_popup__</option>
-    </select>
-  </div>
+      <button id="save" type="submit">__options_save__</button>
 
-  <button id="save" type="submit">__options_save__</button>
+      <span id="message">__MSG__</span>
+    </form>
 
-  <span id="message">__MSG__</span>
-</form>
+    <p class="hidden" id="no-options-available">__options_noOptionsAvailable__</p>
 
-<p class="hidden" id="no-options-available">__options_noOptionsAvailable__</p>
-
-<script type="module" src="../build/options.js"></script>
-</body>
+    <script type="module" src="../build/options.js"></script>
+  </body>
 </html>

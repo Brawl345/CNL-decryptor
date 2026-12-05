@@ -2,8 +2,8 @@
   "name": "cnl-decryptor",
   "version": "2.3.2",
   "description": "Click'N'Load Decryptor",
-  "author": "Brawl345",
   "license": "Unlicense",
+  "author": "Brawl345",
   "repository": {
     "url": "https://github.com/Brawl345/CNL-decryptor/"
   },
@@ -15,10 +15,26 @@
     "start:firefox": "web-ext run -t firefox-desktop",
     "start:firefox-android": "web-ext run -t firefox-android",
     "lint:types": "tsc --project tsconfig.json",
-    "lint:code": "biome lint",
+    "lint:code": "oxlint",
     "lint:web-ext": "npm run build && web-ext lint",
     "web-ext:build": "npm run build && web-ext build --overwrite-dest",
-    "web-ext:upload": "npm run web-ext:build && web-ext sign --channel=listed"
+    "web-ext:upload": "npm run web-ext:build && web-ext sign --channel=listed",
+    "lint:code-fix": "oxlint --fix",
+    "format": "oxfmt",
+    "lint:format": "oxfmt --check"
+  },
+  "dependencies": {
+    "crypto-es": "2.1.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.0.287",
+    "cross-env": "7.0.3",
+    "esbuild": "0.24.0",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2",
+    "web-ext": "8.3.0"
   },
   "webExt": {
     "sourceDir": "./public/",
@@ -28,17 +44,5 @@
         "https://jdownloader.org/knowledge/wiki/glossary/cnl2"
       ]
     }
-  },
-  "devDependencies": {
-    "@biomejs/biome": "1.9.4",
-    "@types/chrome": "0.0.287",
-    "cross-env": "7.0.3",
-    "esbuild": "0.24.0",
-    "tsx": "4.19.2",
-    "typescript": "5.7.2",
-    "web-ext": "8.3.0"
-  },
-  "dependencies": {
-    "crypto-es": "2.1.0"
   }
 }
